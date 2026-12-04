@@ -67,8 +67,5 @@ public class ApiGatewayServiceApplication {
             return chain.filter(exchange);
         };
     }
-
-
-
 }
 
