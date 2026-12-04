@@ -7,7 +7,7 @@ server:
     key-store: file:/${ENV}/STAR_cloud_memmserve_com.p12
     key-store-password: ${KEYSTORE_PASSWORD}
     key-store-type: ${KEYSTORE_TYPE}
-    key-alias: 1
+    # key-alias: 1
     # ${KEYSTORE_ALIAS}
 
 spring:
