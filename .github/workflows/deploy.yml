@@ -330,6 +330,33 @@ jobs:
 
           echo "API Gateway deployment completed successfully."
 
+      - name: Diagnose Staging SSH Connection
+        if: github.ref == 'refs/heads/staging'
+        env:
+          SERVER_HOST: ${{ secrets.STAGING_SERVER_HOST }}
+          SSH_PORT: ${{ secrets.STAGING_SERVER_SSH_PORT || '22' }}
+        run: |
+          set -e
+
+          echo "Testing staging server connectivity..."
+
+          echo "Host: $SERVER_HOST"
+          echo "Port: $SSH_PORT"
+
+          echo "DNS resolution:"
+          getent ahosts "$SERVER_HOST" || true
+
+          echo "Testing TCP connection..."
+
+          timeout 10 bash -c \
+            "cat < /dev/null > /dev/tcp/$SERVER_HOST/$SSH_PORT" \
+            && echo "SSH port is reachable" \
+            || {
+              echo "ERROR: Cannot reach staging SSH port"
+              exit 1
+            }
+
+
   deploy-alfuttaim:
 
     if: github.ref == 'refs/heads/alfuttaim'

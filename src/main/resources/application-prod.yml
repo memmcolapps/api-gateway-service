@@ -7,7 +7,7 @@ server:
     key-store: file:/${ENV}/STAR_cloud_memmserve_com.p12
     key-store-password: ${KEYSTORE_PASSWORD}
     key-store-type: ${KEYSTORE_TYPE}
-    key-alias: ${KEYSTORE_ALIAS}
+#    key-alias: ${KEYSTORE_ALIAS}
 
 spring:
   application:
@@ -89,6 +89,20 @@ spring:
           filters:
             - RewritePath=/momas/radio/(?<remaining>.*), /${remaining} # Strip the prefix - tracker-backend
 
+        - id: ami-gateway
+          uri: lb://ami-gateway
+          predicates:
+            - RewritePath=/ami-gateway/v1/api/(?<remaining>.*), /${remaining}
+
+        - id: ami-ingest
+          uri: lb://ami-ingest
+          predicates:
+            - RewritePath=/ami-ingest/v1/api/(?<remaining>.*), /${remaining}
+
+        - id: ami-scheduler
+          uri: lb://ami-scheduler
+          predicates:
+            - RewritePath=/ami-scheduler/v1/api/(?<remaining>.*), /${remaining}
 
       globalcors:
         corsConfigurations:

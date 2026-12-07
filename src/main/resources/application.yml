@@ -1,5 +1,5 @@
-#server:
-#  port: 443
+server:
+  port: 8081
 #  forward-headers-strategy: native
 
 spring:
@@ -58,7 +58,20 @@ spring:
           filters:
             - RewritePath=/momas/radio/(?<remaining>.*), /${remaining} # Strip the prefix - tracker-backend
 
+        - id: ami-gateway
+          uri: lb://ami-gateway
+          predicates:
+            - RewritePath=/ami-gateway/v1/api/(?<remaining>.*), /${remaining}
 
+        - id: ami-ingest
+          uri: lb://ami-ingest
+          predicates:
+            - RewritePath=/ami-ingest/v1/api/(?<remaining>.*), /${remaining}
+
+        - id: ami-scheduler
+          uri: lb://ami-scheduler
+          predicates:
+            - RewritePath=/ami-scheduler/v1/api/(?<remaining>.*), /${remaining}
       globalcors:
           corsConfigurations:
             '[/**]':
@@ -78,13 +91,13 @@ eureka:
     metadata-map:
       management.port: ${management.server.port:${server.port}}  # Ensure management port is included
 
-management:
-  server:
-    port: ${server.port}  # Use same port for actuator unless you want a separate port
-  endpoints:
-    web:
-      exposure:
-        include: "*"
+#management:
+#  server:
+#    port: ${server.port}  # Use same port for actuator unless you want a separate port
+#  endpoints:
+#    web:
+#      exposure:
+#        include: "*"
 
 logging:
   level:

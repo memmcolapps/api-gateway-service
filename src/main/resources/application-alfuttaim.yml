@@ -54,6 +54,20 @@ spring:
           filters:
             - RewritePath=/hes/(?<remaining>.*), /${remaining} # Strip the prefix - id: Hes
 
+        - id: ami-gateway
+          uri: lb://ami-gateway
+          predicates:
+            - RewritePath=/ami-gateway/v1/api/(?<remaining>.*), /${remaining}
+
+        - id: ami-ingest
+          uri: lb://ami-ingest
+          predicates:
+            - RewritePath=/ami-ingest/v1/api/(?<remaining>.*), /${remaining}
+
+        - id: ami-scheduler
+          uri: lb://ami-scheduler
+          predicates:
+            - RewritePath=/ami-scheduler/v1/api/(?<remaining>.*), /${remaining}
       globalcors:
         corsConfigurations:
           '[/**]':
